@@ -1,0 +1,15 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Santa's Flying Gift</title>
+<style>
+body{margin:0;padding:25px 14px;background:#002f22;color:#06432f;font-family:Arial,"Noto Sans Thai",sans-serif}.card{max-width:460px;margin:25px auto;background:#fff9e9;border:2px solid #d5b56b;border-radius:20px;padding:22px;box-shadow:0 12px 35px #0005}h1{font:italic bold 29px Georgia,serif;text-align:center;color:#075238}.brand{text-align:center;font-size:11px;letter-spacing:3px;font-weight:bold;color:#075238}label{display:block;font-size:13px;font-weight:bold;margin:18px 0 7px}select,input{width:100%;padding:12px;border:1px solid #cdbb8a;border-radius:9px;font-size:15px;box-sizing:border-box}button{width:100%;padding:13px;border:0;border-radius:30px;margin-top:12px;font-weight:bold;cursor:pointer;background:#075238;color:#fff}.secondary{background:#eadcb9;color:#684b17}.status{text-align:center;font-size:13px;color:#55715d;margin-top:16px;line-height:1.6}.warning{font-size:12px;line-height:1.5;color:#775e2d;background:#f4ead0;padding:12px;border-radius:10px;margin-top:18px}
+</style></head><body><main class="card"><div class="brand">SUPERRICH THAILAND</div><h1>Santa's Gift Flight<br>Admin Panel</h1>
+<label for="prize">เลือกรางวัลที่จะล็อกให้ผู้เล่น</label><select id="prize"><option>Travel Pouch</option><option>SUPERRICH Keychain</option><option>2027 Desk Calendar</option><option>Chinese Calendar</option><option>Gift Voucher</option><option>Special Gift</option></select>
+<button id="lock">🔒 LOCK PRIZE &amp; OPEN GAME</button><button class="secondary" id="off">ปิดกิจกรรม / ปลดล็อกรางวัล</button><div class="status" id="status">สถานะ: ยังไม่ล็อกรางวัล</div>
+<div class="warning">หน้านี้แยกจากหน้าเกมผู้เล่น ไม่มีลิงก์แสดงในหน้าเกม<br>ข้อจำกัด: การตั้งค่านี้บันทึกใน Local Storage ของเบราว์เซอร์เดียวกันเท่านั้น หากต้องการให้ผู้เล่นจากมือถือ/อุปกรณ์อื่นเห็นรางวัลที่ Admin ล็อก ต้องเชื่อม Backend หรือฐานข้อมูลกลาง</div>
+</main><script>
+const key='sfl_prize_lock',status=document.getElementById('status');
+function read(){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
+function update(){let x=read();status.textContent=x&&x.locked?'สถานะ: 🔒 LOCKED — '+x.prize:'สถานะ: ยังไม่ล็อกรางวัล'}
+document.getElementById('lock').onclick=()=>{let prize=document.getElementById('prize').value;localStorage.setItem(key,JSON.stringify({locked:true,prize,updatedAt:new Date().toISOString()}));update();};
+document.getElementById('off').onclick=()=>{localStorage.removeItem(key);update()};
+update();
+</script></body></html>
